@@ -1,0 +1,14 @@
+---
+- name: Configure NFS Server
+  hosts: nfs_server
+  become: true
+
+  roles:
+    - nfs_server
+
+- name: Configure NFS Client
+  hosts: nfs_client
+  become: true
+
+  roles:
+    - nfs_client

@@ -1,0 +1,5 @@
+---
+- name: Reload NFS exports
+  command:
+    cmd: exportfs -rav
+  changed_when: true

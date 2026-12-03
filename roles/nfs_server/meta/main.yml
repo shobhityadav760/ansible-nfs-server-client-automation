@@ -1,0 +1,14 @@
+---
+# Reconstructed role metadata (meta/main.yml was not printed in the PDF).
+galaxy_info:
+  role_name: nfs_server
+  author: Shobhit Yadav
+  description: Configures an NFS server with firewalld on RHEL 9
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: EL
+      versions:
+        - "9"
+
+dependencies: []

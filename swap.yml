@@ -1,0 +1,35 @@
+---
+# Troubleshooting playbook used when dnf failed with exit code 137 (OOM) on server-B.
+- name: Creating the swap
+  hosts: server-B
+  become: true
+
+  tasks:
+
+    - name: Create swap file
+      ansible.builtin.command:
+        cmd: dd if=/dev/zero of=/swapfile bs=1M count=2048
+        creates: /swapfile
+
+    - name: Set swap file permissions
+      ansible.builtin.file:
+        path: /swapfile
+        owner: root
+        group: root
+        mode: '0600'
+
+    - name: Format swap file
+      ansible.builtin.command:
+        cmd: mkswap /swapfile
+
+    - name: Enable swap
+      ansible.builtin.command:
+        cmd: swapon /swapfile
+
+    - name: Add swap to fstab
+      ansible.builtin.mount:
+        path: none
+        src: /swapfile
+        fstype: swap
+        opts: sw
+        state: present

@@ -1,0 +1,39 @@
+# SSH Private Keys & Credentials (NEVER commit!)
+*.pem
+*.key
+*.ppk
+*id_rsa*
+*id_ed25519*
+.ssh/
+
+# Ansible Temporary & Retry Files
+*.retry
+*.log
+.ansible/
+
+# Secrets & Vault
+.vault_pass*
+*vault*.yml
+!group_vars/all.yml
+.env
+.env.*
+
+# Terraform / Cloud State (if extended later)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python Artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/

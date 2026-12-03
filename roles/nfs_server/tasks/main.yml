@@ -1,0 +1,46 @@
+---
+- name: Install NFS server package
+  yum:
+    name: "{{ nfs_server_package }}"
+    state: present
+
+- name: Install firewalld
+  yum:
+    name: firewalld
+    state: present
+
+- name: Create NFS shared directory
+  file:
+    path: "{{ nfs_server_share }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0777"
+
+- name: Configure NFS exports
+  template:
+    src: exports.j2
+    dest: /etc/exports
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload NFS exports
+
+- name: Start and enable NFS server
+  systemd:
+    name: nfs-server
+    state: started
+    enabled: true
+
+- name: Start and enable firewalld
+  systemd:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: Allow NFS through firewall
+  ansible.posix.firewalld:
+    service: nfs
+    permanent: true
+    immediate: true
+    state: enabled

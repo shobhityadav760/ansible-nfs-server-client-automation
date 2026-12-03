@@ -1,0 +1,8 @@
+# Copy this file to `inventory` and replace placeholders with your EC2 private IPs
+# (or map `server-A` and `server-B` in /etc/hosts or ~/.ssh/config on the Control Node).
+
+[nfs_server]
+server-A ansible_host=<NFS_SERVER_PRIVATE_IP> ansible_user=ec2-user ansible_ssh_private_key_file=~/.ssh/your-ec2-key.pem
+
+[nfs_client]
+server-B ansible_host=<NFS_CLIENT_PRIVATE_IP> ansible_user=ec2-user ansible_ssh_private_key_file=~/.ssh/your-ec2-key.pem

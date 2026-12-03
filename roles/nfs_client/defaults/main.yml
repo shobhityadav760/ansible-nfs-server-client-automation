@@ -1,0 +1,7 @@
+---
+# Default variables for nfs_client role.
+# Reconstructed from role variable references (tasks/main.yml) and group_vars/all.yml,
+# as defaults/main.yml was not printed in the PDF.
+nfs_client_package: nfs-utils
+nfs_client_mount: "{{ nfs_mount_point | default('/mnt/nfs_share') }}"
+nfs_client_mount_options: "{{ nfs_mount_options | default('rw,sync,hard') }}"

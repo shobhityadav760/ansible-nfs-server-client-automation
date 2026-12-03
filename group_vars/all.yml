@@ -1,0 +1,11 @@
+---
+# Replace placeholders with your actual AWS VPC private IP and CIDR before running.
+# Reference lab values used during project validation:
+#   nfs_server_ip: "172.31.7.202"
+#   nfs_network: "172.31.0.0/20"
+
+nfs_server_ip: "<NFS_SERVER_PRIVATE_IP>"
+nfs_share: "/nfs_share"
+nfs_mount_point: "/mnt/nfs_share"
+nfs_network: "<VPC_CIDR>"
+nfs_mount_options: "rw,sync,hard"

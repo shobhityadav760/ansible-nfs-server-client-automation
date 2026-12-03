@@ -1,0 +1,57 @@
+---
+# Verification playbook for NFS Server and NFS Client deployment.
+# Run with: ansible-playbook tests/test.yml
+
+- name: Validate NFS Server configuration
+  hosts: nfs_server
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Verify nfs-server service is active
+      ansible.builtin.command:
+        cmd: systemctl is-active nfs-server
+      changed_when: false
+      register: nfs_service_status
+
+    - name: Verify NFS export is active
+      ansible.builtin.command:
+        cmd: exportfs -v
+      changed_when: false
+      register: nfs_export_list
+
+    - name: Check shared directory exists
+      ansible.builtin.stat:
+        path: "{{ nfs_share | default('/nfs_share') }}"
+      register: share_stat
+
+    - name: Assert shared directory exists
+      ansible.builtin.assert:
+        that:
+          - nfs_service_status.stdout == "active"
+          - nfs_share | default('/nfs_share') in nfs_export_list.stdout
+          - share_stat.stat.exists and share_stat.stat.isdir
+
+- name: Validate NFS Client mount and persistence
+  hosts: nfs_client
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Verify NFS share is mounted
+      ansible.builtin.command:
+        cmd: "df -h {{ nfs_mount_point | default('/mnt/nfs_share') }}"
+      changed_when: false
+      register: nfs_mount_df
+
+    - name: Verify persistent mount entry in /etc/fstab
+      ansible.builtin.command:
+        cmd: grep nfs /etc/fstab
+      changed_when: false
+      register: nfs_fstab_check
+
+    - name: Assert client mount and fstab entry are present
+      ansible.builtin.assert:
+        that:
+          - nfs_mount_point | default('/mnt/nfs_share') in nfs_mount_df.stdout
+          - nfs_mount_point | default('/mnt/nfs_share') in nfs_fstab_check.stdout

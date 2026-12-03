@@ -1,0 +1,21 @@
+---
+- name: Install NFS client package
+  ansible.builtin.dnf:
+    name: "{{ nfs_client_package }}"
+    state: present
+
+- name: Create NFS mount point
+  ansible.builtin.file:
+    path: "{{ nfs_client_mount }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Mount NFS share
+  ansible.posix.mount:
+    path: "{{ nfs_client_mount }}"
+    src: "{{ nfs_server_ip }}:{{ nfs_share }}"
+    fstype: nfs
+    opts: "{{ nfs_client_mount_options }}"
+    state: mounted
